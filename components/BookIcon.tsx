@@ -19,7 +19,7 @@ export default function BookIcon({className = "", percent = 1}: Props){
     ]
 
     return (
-        <div className={`${className} relative inline-block text-white`} style={{ opacity }}>
+        <div className={`${className} relative inline-block text-offwhite`} style={{ opacity }}>
             <div className="pointer-events-none absolute inset-0 z-10">
                 {speedLines.map((line, index) => (
                     <span
@@ -44,7 +44,7 @@ export default function BookIcon({className = "", percent = 1}: Props){
                 height={height}
                 viewBox="0 0 24 24"
                 width={width}
-                fill="#0b0e14"
+                fill="var(--gk-background)"
                 xmlns="http://www.w3.org/2000/svg"
                 className="relative z-20 block"
             >
