@@ -34,7 +34,9 @@ const TWO_PI = Math.PI * 2;
 const START_ANGLE = -Math.PI / 2;
 
 const YELLOW_HUE = 60;
-const RIM_COLOR = '#f5f5f5';
+// Canvas cannot resolve CSS variables, so read the themed value at draw time.
+const rimColor = () =>
+    getComputedStyle(document.documentElement).getPropertyValue('--gk-offwhite').trim() || '#f5f5f5';
 const LABEL_COLOR = '#ffffff';
 
 const IDLE_SPEED = 0.12;
@@ -182,7 +184,7 @@ function drawPointer(context: CanvasRenderingContext2D, center: number, radius: 
     context.lineTo(backX, center - halfHeight);
     context.lineTo(backX, center + halfHeight);
     context.closePath();
-    context.fillStyle = RIM_COLOR;
+    context.fillStyle = rimColor();
     context.fill();
     context.lineWidth = 2;
     context.stroke();
@@ -218,7 +220,7 @@ function draw(canvas: PaintCapableCanvas, slices: SliceSpec[], size: number, rot
 
     context.beginPath();
     context.arc(center, center, radius, 0, TWO_PI);
-    context.strokeStyle = RIM_COLOR;
+    context.strokeStyle = rimColor();
     context.lineWidth = 4;
     context.stroke();
 

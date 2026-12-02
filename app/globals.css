@@ -1,16 +1,48 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+  --gk-background: #0b0e14;
+  --gk-screen: #050a0f;
+  --gk-offwhite: #f5f5f5;
+  --gk-highlight-dark: #1f2937;
+  --gk-highlight-light: #9ca3af;
+}
+
+/* Light palette: same roles, inverted. Follows the OS unless data-theme is set. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --gk-background: #f5f5f5;
+    --gk-screen: #ffffff;
+    --gk-offwhite: #0b0e14;
+    --gk-highlight-dark: #d1d5db;
+    --gk-highlight-light: #4b5563;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --gk-background: #f5f5f5;
+  --gk-screen: #ffffff;
+  --gk-offwhite: #0b0e14;
+  --gk-highlight-dark: #d1d5db;
+  --gk-highlight-light: #4b5563;
+}
+
+@theme inline {
+  --color-background: var(--gk-background);
+  --color-screen: var(--gk-screen);
+  --color-offwhite: var(--gk-offwhite);
+  --color-highlight-dark: var(--gk-highlight-dark);
+  --color-highlight-light: var(--gk-highlight-light);
+}
+
 body {
   font-family: "SF Mono Regular", monospace;
 }
 
 @theme {
-  --color-background: #0b0e14;
-  --color-screen: #050a0f;
-  --color-offwhite: #f5f5f5;
-  --color-highlight-dark: #1f2937;
-  --color-highlight-light: #9ca3af;
-
   --animate-fly-left-to-right: fly-left-to-right 6s linear infinite;
   --animate-fly-right-to-left: fly-right-to-left 6s linear infinite;
 
